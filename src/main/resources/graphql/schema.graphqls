@@ -1,0 +1,54 @@
+type Query {
+    books: [Book!]!
+    bookById(id: Int!): Book
+    authors: [Author!]!
+    authorByInput(input: AuthorInput): Author
+    review(id : Int!): Review
+    reviews(filter: ReviewFilter): [Review]!
+    search(text: String!): [SearchItem]
+}
+
+type Book {
+    id: ID!
+    title: String!
+    author: Author!
+}
+
+type Author {
+    id: ID!
+    name: String!
+    books: [Book!]!
+}
+
+type Mutation {
+    addBook(bookDto: BookDto): Book!
+}
+
+input BookDto {
+    title: String!
+    authorId: Int!
+}
+
+input AuthorInput {
+    id: Int
+    name: String
+}
+
+type Review {
+    id: ID!
+    rating: Int!
+    comment: String
+    createdAt: String!
+    reviewerName: String!
+    verified: Boolean!
+    book: Book!
+}
+
+input ReviewFilter {
+    rating: Int
+    verified: Boolean
+    reviewerName: String
+}
+
+union SearchItem = Author | Book
+
